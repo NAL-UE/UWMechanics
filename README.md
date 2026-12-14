@@ -1,6 +1,6 @@
 # UW Mechanics
 
-Reusable gameplay mechanics for the NALWorlds constructor. Six independent runtime modules; each
+Reusable gameplay mechanics for the NALWorlds constructor. Seven independent runtime modules; each
 depends only on the engine and `UEWorldsCore` (never on another UEWorldsCore gameplay module or on a
 sibling here), so any of them can be enabled, dropped or copied into another project on its own.
 Integration with the rest of the stack goes through interfaces, gameplay tags and
@@ -14,6 +14,7 @@ GameplayMessageSubsystem channels.
 | **UWPlatformFighter** | Platform-fighter rules: percent knockback, hitstun/hitlag, Sakurai angle, DI/SDI, stale moves, shields, blast zones, stock/time matches | `uw.fighter` | [docs/UWPLATFORMFIGHTER.md](docs/UWPLATFORMFIGHTER.md) |
 | **UWPlatformer** | Platformer feel on any ACharacter (ALS included) without replacing its movement component: coyote time, jump buffer, jump chain, wall kick/slide, ledge grab, ground pound, corner correction | `uw.platformer` | [docs/UWPLATFORMER.md](docs/UWPLATFORMER.md) |
 | **UWRacing** | Vehicle-agnostic racing layer: spline tracks, laps/checkpoints/wrong-way, live standings, position-based items, catch-up, AI racers, ghosts | `uw.racing` | [docs/UWRACING.md](docs/UWRACING.md) |
+| **UWProcessor** | Programmable logic block (`AUWProcessor` primitive): small assembly language, links to other primitives, sensor/control/send/recv/emit, per-tick budget, deterministic, faults become warnings; dry-run for the AI editor | `uw.proc` | [docs/UWPROCESSOR.md](docs/UWPROCESSOR.md) |
 
 ## Provenance
 
@@ -22,12 +23,14 @@ GameplayMessageSubsystem channels.
 - **UWLogicSolver** ports algorithms from the MIT Python of [Archipelago](https://github.com/ArchipelagoMW/Archipelago)
   and [OoT-Randomizer](https://github.com/OoTRandomizer/OoT-Randomizer).
 - Every adapted file names its source in a header comment; licenses are in `ThirdPartyLicenses/`.
+- **UWProcessor** is a clean-room design whose behaviour follows the public documentation of the
+  Mindustry logic processor (GPLv3) and Barotrauma signal components (EULA). No code from either was read or copied.
 - The other four modules are original code written from publicly documented mechanics. No code from
   game decompilations (which remains the game publishers' copyright) was used or consulted.
 
 ## Tests
 
-101 automation tests live inside the modules (`Private/Tests`, `UWMechanics.<Module>.*`):
+114 automation tests live inside the modules (`Private/Tests`, `UWMechanics.<Module>.*`):
 
 ```bash
 "D:/UE/UE_5.8/Engine/Binaries/Win64/UnrealEditor-Cmd.exe" "D:/Developer/UE/NALWorlds/NALWorlds/NALWorlds.uproject" \

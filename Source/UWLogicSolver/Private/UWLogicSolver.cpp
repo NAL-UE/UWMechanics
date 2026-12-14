@@ -36,7 +36,7 @@ namespace UWLogicJsonPrivate
 			const TSharedPtr<FJsonValue>* V = O->Values.Find(Key);
 			if (!V || !V->IsValid() || (*V)->IsNull()) { return true; }
 			if ((*V)->Type == EJson::String) { Out = (*V)->AsString(); return true; }
-			if ((*V)->Type == EJson::Number) { Out = FString::Printf(TEXT("%d"), FMath::RoundToInt((*V)->AsNumber())); return true; }
+			if ((*V)->Type == EJson::Number) { Out = FString::Printf(TEXT("%lld"), FMath::RoundToInt64((*V)->AsNumber())); return true; }
 			return Fail(Path + TEXT(".") + Key, TEXT("expected a string"));
 		}
 
