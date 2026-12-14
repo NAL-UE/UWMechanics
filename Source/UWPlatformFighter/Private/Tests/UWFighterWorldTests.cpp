@@ -110,7 +110,7 @@ namespace UWFighterWorldTest
 
 using namespace UWFighterWorldTest;
 
-IMPLEMENT_SIMPLE_AUTOMATION_TEST(FUWFighterApplyHitMovesTest, "UWMechanics.Fighter.World.ApplyHitLaunchesCharacter", Flags)
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FUWFighterApplyHitMovesTest, "UWMechanics.Fighter.World.ApplyHitLaunchesCharacter", UWFighterWorldTest::Flags)
 bool FUWFighterApplyHitMovesTest::RunTest(const FString& Parameters)
 {
 	FTestWorld TW;
@@ -171,7 +171,7 @@ bool FUWFighterApplyHitMovesTest::RunTest(const FString& Parameters)
 	return true;
 }
 
-IMPLEMENT_SIMPLE_AUTOMATION_TEST(FUWFighterDirectionTest, "UWMechanics.Fighter.World.LaunchDirectionAndDI", Flags)
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FUWFighterDirectionTest, "UWMechanics.Fighter.World.LaunchDirectionAndDI", UWFighterWorldTest::Flags)
 bool FUWFighterDirectionTest::RunTest(const FString& Parameters)
 {
 	FTestWorld TW;
@@ -226,7 +226,7 @@ bool FUWFighterDirectionTest::RunTest(const FString& Parameters)
 	return true;
 }
 
-IMPLEMENT_SIMPLE_AUTOMATION_TEST(FUWFighterShieldWorldTest, "UWMechanics.Fighter.World.ShieldAndBreak", Flags)
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FUWFighterShieldWorldTest, "UWMechanics.Fighter.World.ShieldAndBreak", UWFighterWorldTest::Flags)
 bool FUWFighterShieldWorldTest::RunTest(const FString& Parameters)
 {
 	FTestWorld TW;
@@ -279,7 +279,7 @@ bool FUWFighterShieldWorldTest::RunTest(const FString& Parameters)
 	return true;
 }
 
-IMPLEMENT_SIMPLE_AUTOMATION_TEST(FUWFighterStalingWorldTest, "UWMechanics.Fighter.World.StalingAcrossHits", Flags)
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FUWFighterStalingWorldTest, "UWMechanics.Fighter.World.StalingAcrossHits", UWFighterWorldTest::Flags)
 bool FUWFighterStalingWorldTest::RunTest(const FString& Parameters)
 {
 	FTestWorld TW;
@@ -298,7 +298,7 @@ bool FUWFighterStalingWorldTest::RunTest(const FString& Parameters)
 	return true;
 }
 
-IMPLEMENT_SIMPLE_AUTOMATION_TEST(FUWFighterBlastZoneTest, "UWMechanics.Fighter.World.BlastZoneKOAndMatch", Flags)
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FUWFighterBlastZoneTest, "UWMechanics.Fighter.World.BlastZoneKOAndMatch", UWFighterWorldTest::Flags)
 bool FUWFighterBlastZoneTest::RunTest(const FString& Parameters)
 {
 	FTestWorld TW;
@@ -364,7 +364,7 @@ bool FUWFighterBlastZoneTest::RunTest(const FString& Parameters)
 	return true;
 }
 
-IMPLEMENT_SIMPLE_AUTOMATION_TEST(FUWFighterTimeMatchTest, "UWMechanics.Fighter.World.TimeMatch", Flags)
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FUWFighterTimeMatchTest, "UWMechanics.Fighter.World.TimeMatch", UWFighterWorldTest::Flags)
 bool FUWFighterTimeMatchTest::RunTest(const FString& Parameters)
 {
 	FTestWorld TW;
@@ -397,7 +397,7 @@ bool FUWFighterTimeMatchTest::RunTest(const FString& Parameters)
 	return true;
 }
 
-IMPLEMENT_SIMPLE_AUTOMATION_TEST(FUWFighterLuaTest, "UWMechanics.Fighter.Lua.Surface", Flags)
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FUWFighterLuaTest, "UWMechanics.Fighter.Lua.Surface", UWFighterWorldTest::Flags)
 bool FUWFighterLuaTest::RunTest(const FString& Parameters)
 {
 	FTestWorld TW;

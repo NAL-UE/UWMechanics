@@ -145,7 +145,7 @@ using namespace UWTargetingWorldTest;
 
 // ─────────────────────────────── Registry ───────────────────────────────
 
-IMPLEMENT_SIMPLE_AUTOMATION_TEST(FUWTargetingWorldRegistryTest, "UWMechanics.Targeting.World.Registry", Flags)
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FUWTargetingWorldRegistryTest, "UWMechanics.Targeting.World.Registry", UWTargetingWorldTest::Flags)
 bool FUWTargetingWorldRegistryTest::RunTest(const FString& Parameters)
 {
 	FTestWorld Test;
@@ -187,7 +187,7 @@ bool FUWTargetingWorldRegistryTest::RunTest(const FString& Parameters)
 
 // ─────────────────────────────── Acquire / switch / break ───────────────────────────────
 
-IMPLEMENT_SIMPLE_AUTOMATION_TEST(FUWTargetingWorldAcquireSwitchBreakTest, "UWMechanics.Targeting.World.AcquireSwitchBreak", Flags)
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FUWTargetingWorldAcquireSwitchBreakTest, "UWMechanics.Targeting.World.AcquireSwitchBreak", UWTargetingWorldTest::Flags)
 bool FUWTargetingWorldAcquireSwitchBreakTest::RunTest(const FString& Parameters)
 {
 	FTestWorld Test;
@@ -296,7 +296,7 @@ bool FUWTargetingWorldAcquireSwitchBreakTest::RunTest(const FString& Parameters)
 
 // ─────────────────────────────── Line of sight ───────────────────────────────
 
-IMPLEMENT_SIMPLE_AUTOMATION_TEST(FUWTargetingWorldLineOfSightTest, "UWMechanics.Targeting.World.LineOfSight", Flags)
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FUWTargetingWorldLineOfSightTest, "UWMechanics.Targeting.World.LineOfSight", UWTargetingWorldTest::Flags)
 bool FUWTargetingWorldLineOfSightTest::RunTest(const FString& Parameters)
 {
 	FTestWorld Test;
@@ -376,7 +376,7 @@ bool FUWTargetingWorldLineOfSightTest::RunTest(const FString& Parameters)
 
 // ─────────────────────────────── Capacity ───────────────────────────────
 
-IMPLEMENT_SIMPLE_AUTOMATION_TEST(FUWTargetingWorldCapacityTest, "UWMechanics.Targeting.World.Capacity", Flags)
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FUWTargetingWorldCapacityTest, "UWMechanics.Targeting.World.Capacity", UWTargetingWorldTest::Flags)
 bool FUWTargetingWorldCapacityTest::RunTest(const FString& Parameters)
 {
 	FTestWorld Test;
@@ -421,7 +421,7 @@ bool FUWTargetingWorldCapacityTest::RunTest(const FString& Parameters)
 
 // ─────────────────────────────── Disable / destroy / filter / self ───────────────────────────────
 
-IMPLEMENT_SIMPLE_AUTOMATION_TEST(FUWTargetingWorldInvalidationTest, "UWMechanics.Targeting.World.InvalidationAndFilter", Flags)
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FUWTargetingWorldInvalidationTest, "UWMechanics.Targeting.World.InvalidationAndFilter", UWTargetingWorldTest::Flags)
 bool FUWTargetingWorldInvalidationTest::RunTest(const FString& Parameters)
 {
 	if (!TestTrue(TEXT("test tag registered"), FGameplayTag(TAG_TestEnemy).IsValid()))
@@ -487,7 +487,7 @@ bool FUWTargetingWorldInvalidationTest::RunTest(const FString& Parameters)
 
 // ─────────────────────────────── Soft target ───────────────────────────────
 
-IMPLEMENT_SIMPLE_AUTOMATION_TEST(FUWTargetingWorldSoftTargetTest, "UWMechanics.Targeting.World.SoftTarget", Flags)
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FUWTargetingWorldSoftTargetTest, "UWMechanics.Targeting.World.SoftTarget", UWTargetingWorldTest::Flags)
 bool FUWTargetingWorldSoftTargetTest::RunTest(const FString& Parameters)
 {
 	FTestWorld Test;
@@ -538,7 +538,7 @@ bool FUWTargetingWorldSoftTargetTest::RunTest(const FString& Parameters)
 
 // ─────────────────────────────── Strafe mode on a character ───────────────────────────────
 
-IMPLEMENT_SIMPLE_AUTOMATION_TEST(FUWTargetingWorldStrafeTest, "UWMechanics.Targeting.World.StrafeRestore", Flags)
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FUWTargetingWorldStrafeTest, "UWMechanics.Targeting.World.StrafeRestore", UWTargetingWorldTest::Flags)
 bool FUWTargetingWorldStrafeTest::RunTest(const FString& Parameters)
 {
 	FTestWorld Test;
@@ -597,7 +597,7 @@ bool FUWTargetingWorldStrafeTest::RunTest(const FString& Parameters)
 
 // ─────────────────────────────── Lua extension ───────────────────────────────
 
-IMPLEMENT_SIMPLE_AUTOMATION_TEST(FUWTargetingWorldLuaTest, "UWMechanics.Targeting.World.Lua", Flags)
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FUWTargetingWorldLuaTest, "UWMechanics.Targeting.World.Lua", UWTargetingWorldTest::Flags)
 bool FUWTargetingWorldLuaTest::RunTest(const FString& Parameters)
 {
 	FTestWorld Test;

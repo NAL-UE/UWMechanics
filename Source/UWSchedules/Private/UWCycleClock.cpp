@@ -72,7 +72,7 @@ FUWClockAdvanceResult FUWCycleClock::AdvanceGameHours(double GameHours)
 			AbsoluteHours = 0.0;
 			++CycleIndex;
 
-			if (Result.Segments.Num() >= MaxSegmentWraps && Remaining >= CycleLength)
+			if (Result.Segments.Num() >= MaxSegmentWraps && CycleLength > UE_SMALL_NUMBER && Remaining >= CycleLength)
 			{
 				const int32 WholeCycles = FMath::FloorToInt32(Remaining / CycleLength);
 				Result.CyclesEnded += WholeCycles;

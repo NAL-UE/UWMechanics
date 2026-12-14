@@ -156,7 +156,7 @@ FUWProcValue FUWProcVM::Read(const FUWProcOperand& O, IUWProcHost& Host) const
 
 void FUWProcVM::Write(int32 Dest, const FUWProcValue& V)
 {
-	if (Dest == DestCounter)
+	if (Dest == UWProcVMPrivate::DestCounter)
 	{
 		const int32 N = Program->Code.Num();
 		const int64 Target = ToInt(V.AsNumber());

@@ -7,7 +7,7 @@
 
 namespace UWPlatformerLogicPrivate
 {
-	FVector Horizontal(const FVector& V)
+	FVector LogicHorizontal(const FVector& V)
 	{
 		return FVector(V.X, V.Y, 0.0);
 	}
@@ -169,7 +169,7 @@ void FUWWallKickWindow::UpdateContact(bool bContact, const FVector& InNormal, co
 {
 	if (bContact)
 	{
-		const FVector NewNormal = Horizontal(InNormal).GetSafeNormal();
+		const FVector NewNormal = LogicHorizontal(InNormal).GetSafeNormal();
 		// A new contact (or a different wall) records the incoming velocity; staying on the same wall
 		// keeps the original, since the movement component zeroes the into-wall part after the first hit.
 		const bool bNewWall = !bInContact || FVector::DotProduct(NewNormal, Normal) < 0.9;
@@ -190,7 +190,7 @@ void FUWWallKickWindow::UpdateContact(bool bContact, const FVector& InNormal, co
 
 float FUWWallKickWindow::GetIncomingSpeed() const
 {
-	return FMath::Max(0.f, static_cast<float>(-FVector::DotProduct(Horizontal(ContactVelocity), Normal)));
+	return FMath::Max(0.f, static_cast<float>(-FVector::DotProduct(LogicHorizontal(ContactVelocity), Normal)));
 }
 
 bool FUWWallKickWindow::CanKick(double Now, float Window, float Lockout, float MinIncomingSpeed) const
@@ -230,8 +230,8 @@ void FUWWallKickWindow::Reset()
 FVector FUWWallKickWindow::ComputeKickVelocity(const FVector& InVelocity, const FVector& WallNormal, float UpVelocity,
 	float MinAwaySpeed, float MinHorizontalSpeed)
 {
-	const FVector N = Horizontal(WallNormal).GetSafeNormal();
-	FVector H = Horizontal(InVelocity);
+	const FVector N = LogicHorizontal(WallNormal).GetSafeNormal();
+	FVector H = LogicHorizontal(InVelocity);
 	if (N.IsNearlyZero())
 	{
 		return FVector(H.X, H.Y, UpVelocity);
@@ -273,7 +273,7 @@ namespace UWPlatformerLogicPrivate
 
 	FVector FlatForward(const FVector& Forward)
 	{
-		const FVector F = Horizontal(Forward).GetSafeNormal();
+		const FVector F = LogicHorizontal(Forward).GetSafeNormal();
 		return F.IsNearlyZero() ? FVector::ForwardVector : F;
 	}
 }
@@ -292,12 +292,12 @@ float FUWLedgeGeometry::GetTopTraceInset(const FUWLedgeProbeParams& Params)
 
 void FUWLedgeGeometry::GetTopTrace(const FUWLedgeProbeParams& Params, const FHitResult& WallHit, FVector& OutStart, FVector& OutEnd)
 {
-	FVector N = Horizontal(WallHit.ImpactNormal).GetSafeNormal();
+	FVector N = LogicHorizontal(WallHit.ImpactNormal).GetSafeNormal();
 	if (N.IsNearlyZero())
 	{
 		N = -FlatForward(Params.Forward);
 	}
-	const FVector Inside = Horizontal(WallHit.ImpactPoint) - N * GetTopTraceInset(Params);
+	const FVector Inside = LogicHorizontal(WallHit.ImpactPoint) - N * GetTopTraceInset(Params);
 	OutStart = FVector(Inside.X, Inside.Y, Params.CapsuleCenter.Z + Params.MaxHeightAboveCenter + TopTraceAboveMax);
 	OutEnd = FVector(Inside.X, Inside.Y, Params.CapsuleCenter.Z + Params.MinHeightAboveCenter - WallTraceBelowMin);
 }
@@ -322,7 +322,7 @@ bool FUWLedgeGeometry::Evaluate(const FUWLedgeProbeParams& Params, const FHitRes
 	{
 		return Fail(TEXT("wall too slanted"));
 	}
-	const FVector N = Horizontal(WallHit.ImpactNormal).GetSafeNormal();
+	const FVector N = LogicHorizontal(WallHit.ImpactNormal).GetSafeNormal();
 	const FVector F = FlatForward(Params.Forward);
 	if (N.IsNearlyZero() || FVector::DotProduct(-N, F) < FMath::Cos(FMath::DegreesToRadians(Params.MaxFacingAngleDeg)))
 	{
@@ -345,7 +345,7 @@ bool FUWLedgeGeometry::Evaluate(const FUWLedgeProbeParams& Params, const FHitRes
 		return Fail(TEXT("ledge outside height band"));
 	}
 
-	const FVector WallXY = Horizontal(WallHit.ImpactPoint);
+	const FVector WallXY = LogicHorizontal(WallHit.ImpactPoint);
 	OutResult.WallNormal = N;
 	OutResult.TopHeight = static_cast<float>(TopZ);
 	OutResult.LedgePoint = FVector(WallXY.X, WallXY.Y, TopZ);
@@ -385,7 +385,7 @@ bool FUWCornerCorrection::ComputeNudge(const FVector& CapsuleCenter, float Radiu
 	{
 		return false;
 	}
-	const FVector Away = Horizontal(CapsuleCenter - ImpactPoint);
+	const FVector Away = LogicHorizontal(CapsuleCenter - ImpactPoint);
 	const double Dist = Away.Size();
 	// Dead centre is a flat ceiling (or an edge exactly over the axis): no direction to slip.
 	if (Dist < 0.5)

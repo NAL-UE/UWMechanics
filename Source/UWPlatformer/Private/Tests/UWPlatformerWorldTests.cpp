@@ -105,7 +105,7 @@ using namespace UWPlatformerWorldTest;
 // The fixture itself: collision queries must work in this world, or every test below measures nothing.
 // ---------------------------------------------------------------------------------------------
 
-IMPLEMENT_SIMPLE_AUTOMATION_TEST(FUWPlatformerWorldFixtureTest, "UWMechanics.Platformer.World.Fixture", Flags)
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FUWPlatformerWorldFixtureTest, "UWMechanics.Platformer.World.Fixture", UWPlatformerWorldTest::Flags)
 bool FUWPlatformerWorldFixtureTest::RunTest(const FString& Parameters)
 {
 	FScopedWorld W(TEXT("UWPlatformerFixture"));
@@ -190,7 +190,7 @@ namespace UWPlatformerWorldTest
 	}
 }
 
-IMPLEMENT_SIMPLE_AUTOMATION_TEST(FUWPlatformerBufferedJumpWorldTest, "UWMechanics.Platformer.World.BufferedJumpLeavesGround", Flags)
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FUWPlatformerBufferedJumpWorldTest, "UWMechanics.Platformer.World.BufferedJumpLeavesGround", UWPlatformerWorldTest::Flags)
 bool FUWPlatformerBufferedJumpWorldTest::RunTest(const FString& Parameters)
 {
 	// Window 0.3 s covers the 0.17 s fall.
@@ -205,7 +205,7 @@ bool FUWPlatformerBufferedJumpWorldTest::RunTest(const FString& Parameters)
 	return true;
 }
 
-IMPLEMENT_SIMPLE_AUTOMATION_TEST(FUWPlatformerExpiredBufferWorldTest, "UWMechanics.Platformer.World.ExpiredBufferStaysGrounded", Flags)
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FUWPlatformerExpiredBufferWorldTest, "UWMechanics.Platformer.World.ExpiredBufferStaysGrounded", UWPlatformerWorldTest::Flags)
 bool FUWPlatformerExpiredBufferWorldTest::RunTest(const FString& Parameters)
 {
 	// Negative control: window 0.05 s expires long before the 0.17 s fall ends.
@@ -222,7 +222,7 @@ bool FUWPlatformerExpiredBufferWorldTest::RunTest(const FString& Parameters)
 // Disable restores every value the layer changed.
 // ---------------------------------------------------------------------------------------------
 
-IMPLEMENT_SIMPLE_AUTOMATION_TEST(FUWPlatformerRestoreWorldTest, "UWMechanics.Platformer.World.DisableRestoresMovement", Flags)
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FUWPlatformerRestoreWorldTest, "UWMechanics.Platformer.World.DisableRestoresMovement", UWPlatformerWorldTest::Flags)
 bool FUWPlatformerRestoreWorldTest::RunTest(const FString& Parameters)
 {
 	FScopedWorld W(TEXT("UWPlatformerRestore"));
@@ -285,7 +285,7 @@ namespace UWPlatformerWorldTest
 	}
 }
 
-IMPLEMENT_SIMPLE_AUTOMATION_TEST(FUWPlatformerLedgeWorldTest, "UWMechanics.Platformer.World.LedgeGrabAndClimb", Flags)
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FUWPlatformerLedgeWorldTest, "UWMechanics.Platformer.World.LedgeGrabAndClimb", UWPlatformerWorldTest::Flags)
 bool FUWPlatformerLedgeWorldTest::RunTest(const FString& Parameters)
 {
 	FScopedWorld W(TEXT("UWPlatformerLedge"));
@@ -325,7 +325,7 @@ bool FUWPlatformerLedgeWorldTest::RunTest(const FString& Parameters)
 	return true;
 }
 
-IMPLEMENT_SIMPLE_AUTOMATION_TEST(FUWPlatformerLedgeTooHighWorldTest, "UWMechanics.Platformer.World.LedgeOutOfReachIgnored", Flags)
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FUWPlatformerLedgeTooHighWorldTest, "UWMechanics.Platformer.World.LedgeOutOfReachIgnored", UWPlatformerWorldTest::Flags)
 bool FUWPlatformerLedgeTooHighWorldTest::RunTest(const FString& Parameters)
 {
 	// Negative control: the same wall with its top 180 above the capsule centre (band ends at 120).
@@ -355,7 +355,7 @@ bool FUWPlatformerLedgeTooHighWorldTest::RunTest(const FString& Parameters)
 // Coyote time against a real edge.
 // ---------------------------------------------------------------------------------------------
 
-IMPLEMENT_SIMPLE_AUTOMATION_TEST(FUWPlatformerCoyoteWorldTest, "UWMechanics.Platformer.World.CoyoteJumpAfterEdge", Flags)
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FUWPlatformerCoyoteWorldTest, "UWMechanics.Platformer.World.CoyoteJumpAfterEdge", UWPlatformerWorldTest::Flags)
 bool FUWPlatformerCoyoteWorldTest::RunTest(const FString& Parameters)
 {
 	for (int32 Pass = 0; Pass < 2; ++Pass)
@@ -417,7 +417,7 @@ bool FUWPlatformerCoyoteWorldTest::RunTest(const FString& Parameters)
 // Lua surface.
 // ---------------------------------------------------------------------------------------------
 
-IMPLEMENT_SIMPLE_AUTOMATION_TEST(FUWPlatformerLuaTest, "UWMechanics.Platformer.Lua.Surface", Flags)
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FUWPlatformerLuaTest, "UWMechanics.Platformer.Lua.Surface", UWPlatformerWorldTest::Flags)
 bool FUWPlatformerLuaTest::RunTest(const FString& Parameters)
 {
 	FScopedWorld W(TEXT("UWPlatformerLua"));
