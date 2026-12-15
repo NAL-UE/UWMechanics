@@ -30,16 +30,16 @@ GameplayMessageSubsystem channels.
 
 ## Tests
 
-114 automation tests live inside the modules (`Private/Tests`, `UWMechanics.<Module>.*`):
+114 automation tests live inside the modules (`Private/Tests`, `UWMechanics.<Module>.*`), verified on **Unreal Engine 5.9** (both modular Editor and Unity/Shipping builds):
 
 ```bash
-"D:/UE/UE_5.8/Engine/Binaries/Win64/UnrealEditor-Cmd.exe" "D:/Developer/UE/NALWorlds/NALWorlds/NALWorlds.uproject" \
+"D:/UE/UE_5.9/Engine/Binaries/Win64/UnrealEditor-Cmd.exe" "D:/Developer/UE/NALWorlds/NALWorlds/NALWorlds.uproject" \
   -unattended -nopause -NullRHI -nosplash -nosound -nocef -nocrashreports \
   -ExecCmds="Automation RunTests UWMechanics; Quit" -TestExit="Automation Test Queue Empty" \
-  -DisablePlugins=UWJankYard,UnrealGenAISupport,VibeUE -ReportExportPath=<dir> -log
+  -ReportExportPath=<dir> -log
 ```
 
-The headless editor does not exit on its own: kill it (and its children) once `<dir>/index.json` appears.
+UE 5.9 exits cleanly with `ExitCode=0` after writing `<dir>/index.json`.
 
 ## Known limits
 
